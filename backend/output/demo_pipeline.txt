@@ -1,0 +1,40 @@
+==========================================================================================
+TRAFFIC SIGN DETECTION + CLASSIFICATION PIPELINE
+Detector: ketqua/ket_qua_detector/detector_best.pt
+Classifier: ketqua/ket_qua_train/best.pt
+Total images: 2
+Total signs detected: 3
+==========================================================================================
+
+File: anh-1-5139.jpg
+  Detected 2 sign(s):
+
+  Sign #1 | BBox: [710, 486, 807, 587] | Detection conf: 0.8235
+    Top 5 classifications:
+      #1: I.423 - Vị trí người đi bộ sang ngang (confidence: 1.0000) <<< BEST
+      #2: W.224 - Đường người đi bộ cắt ngang (confidence: 0.0000)
+      #3: W.228 - Đá lở (confidence: 0.0000)
+      #4: I.416 - Đường tránh (confidence: 0.0000)
+      #5: I.431 - Trạm dừng nghỉ (confidence: 0.0000)
+
+  Sign #2 | BBox: [710, 380, 806, 483] | Detection conf: 0.8035
+    Top 5 classifications:
+      #1: P.131a - Cấm đỗ xe (confidence: 0.9968) <<< BEST
+      #2: R.302a - Phải đi vòng sang bên phải (confidence: 0.0021)
+      #3: P.131b - Cấm đỗ xe vào ngày lẻ (confidence: 0.0009)
+      #4: R.301a - Hướng đi phải theo – đi thẳng (confidence: 0.0001)
+      #5: I.414 - Chỉ hướng đường (confidence: 0.0000)
+
+------------------------------------------------------------------------------------------
+File: tải xuống.jpg
+  Detected 1 sign(s):
+
+  Sign #1 | BBox: [12, 24, 201, 216] | Detection conf: 0.7662
+    Top 5 classifications:
+      #1: P.124a - Cấm quay đầu xe (confidence: 0.9999) <<< BEST
+      #2: P.124b - Cấm ô tô quay đầu xe (confidence: 0.0001)
+      #3: P.103b - Cấm xe ô tô rẽ phải (confidence: 0.0000)
+      #4: P.123a - Cấm rẽ trái (confidence: 0.0000)
+      #5: P.127_40 - Tốc độ tối đa cho phép 40 km/h (confidence: 0.0000)
+
+------------------------------------------------------------------------------------------

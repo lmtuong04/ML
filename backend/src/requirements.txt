@@ -1,0 +1,13 @@
+torch
+torchvision
+opencv-python
+numpy
+pandas
+pillow
+scikit-learn
+matplotlib
+ultralytics   # YOLO detector + classifier
+fastapi       # Backend API
+uvicorn       # ASGI server
+python-multipart  # Upload file
+pyttsx3       # tùy chọn: đọc cảnh báo bằng giọng nói

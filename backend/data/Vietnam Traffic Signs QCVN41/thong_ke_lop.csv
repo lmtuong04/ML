@@ -1,0 +1,244 @@
+﻿ma_bien,ten_bien,train,valid,test,_lop_hiem
+DP.127,Hết tốc độ tối đa cho phép trên biển ghép,0,0,0,4
+DP.133,Hết cấm vượt,0,0,0,24
+DP.134,Hết tốc độ tối đa cho phép,64,7,7,0
+DP.135,Hết tất cả các lệnh cấm,19,2,2,0
+I.401,Bắt đầu đường ưu tiên,68,6,6,0
+I.402,Hết đường ưu tiên,37,4,4,0
+I.405a,Đường cụt (bên phải),11,1,1,0
+I.405b,Đường cụt (bên trái),16,1,1,0
+I.405c,Đường cụt phía trước,15,2,2,0
+I.406,Được ưu tiên qua đường hẹp,13,2,2,0
+I.407a,Đường một chiều,59,6,6,0
+I.407b,Đường một chiều (rẽ),65,6,6,0
+I.407c,Đường một chiều,62,6,6,0
+I.408,Nơi đỗ xe,44,5,5,0
+I.408a,Nơi đỗ xe một phần trên hè phố,6,1,1,0
+I.409,Chỗ quay xe,60,7,7,0
+I.410,Khu vực quay xe,17,2,2,0
+I.413a,Đường có làn đường dành cho ô tô khách,7,1,1,0
+I.413b,Rẽ ra đường có làn dành cho ô tô khách,41,5,5,0
+I.413c,Rẽ ra đường có làn dành cho ô tô khách (bên trái),61,6,6,0
+I.414,Chỉ hướng đường,145,12,12,0
+I.415,Mũi tên chỉ hướng đi,53,5,5,0
+I.416,Đường tránh,63,6,6,0
+I.417,Chỉ hướng đường phải đi cho từng loại xe,0,0,0,4
+I.418,Lối đi ở những vị trí cấm rẽ,22,2,2,0
+I.423,Vị trí người đi bộ sang ngang,76,7,7,0
+I.424a,Cầu vượt / hầm chui cho người đi bộ,53,5,5,0
+I.424c,Hầm chui cho người đi bộ,34,3,3,0
+I.425,Bệnh viện,61,6,6,0
+I.426,Trạm cấp cứu,28,3,3,0
+I.427a,Trạm sửa chữa,61,6,6,0
+I.428,Cửa hàng xăng dầu,55,6,6,0
+I.429,Nơi rửa xe,35,4,4,0
+I.430,Điện thoại,55,6,6,0
+I.431,Trạm dừng nghỉ,46,6,6,0
+I.432,Khách sạn,46,6,6,0
+I.434a,Bến xe buýt,125,12,12,0
+I.434b,Bến xe tải,32,3,3,0
+I.435,Bến xe điện,45,5,5,0
+I.436,Trạm cảnh sát giao thông,39,5,5,0
+I.437,Đường cao tốc,0,0,0,1
+I.439,Tên cầu,51,6,6,0
+I.440,Đường đang thi công,15,1,1,0
+I.441,Phía trước có công trường thi công,21,2,2,0
+I.442,Chợ,54,6,6,0
+I.446,Nơi đỗ xe dành cho người khuyết tật,50,5,5,0
+I.447,Biển báo cầu vượt liên thông,36,4,4,0
+I.448,Làn đường cứu nạn,34,4,4,0
+I.449,Biển tên đường Xuyên Á,0,0,0,6
+P.101,Đường cấm,60,7,7,0
+P.102,Cấm đi ngược chiều,144,15,15,0
+P.103a,Cấm xe ô tô,69,7,7,0
+P.103b,Cấm xe ô tô rẽ phải,9,2,2,0
+P.103c,Cấm xe ô tô rẽ trái,77,8,8,0
+P.104,Cấm xe máy,38,4,4,0
+P.104+P.111b,Cấm xe máy và xe ba bánh có động cơ,106,11,11,0
+P.105,Cấm xe ô tô và xe máy,41,4,4,0
+P.106a,Cấm xe ô tô tải,109,11,11,0
+P.106b,Cấm xe ô tô tải có khối lượng chuyên chở lớn hơn giá trị ghi trên biển,64,6,6,0
+P.106c,Cấm xe chở hàng nguy hiểm,4,1,1,0
+P.107,Cấm xe ô tô khách và xe ô tô tải,73,8,8,0
+P.107a,Cấm xe ô tô khách,53,5,5,0
+P.107b,Cấm xe ô tô taxi,49,5,5,0
+P.108,Cấm xe kéo rơ-moóc,40,5,5,0
+P.108a,Cấm xe sơ-mi rơ-moóc,0,0,0,3
+P.109,Cấm máy kéo,23,2,2,0
+P.110a,Cấm xe đạp,44,6,6,0
+P.110b,Cấm xe đạp thồ,15,2,2,0
+P.111a,Cấm xe gắn máy,51,6,6,0
+P.111b+P.111d,Cấm xe ba bánh (có và không có động cơ),23,2,2,0
+P.111c,Cấm xe ba bánh có động cơ (xích lô máy),22,2,2,0
+P.111d,Cấm xe ba bánh không có động cơ,0,0,0,3
+P.112,Cấm người đi bộ,62,6,6,0
+P.113,"Cấm xe người kéo, đẩy",0,0,0,23
+P.114,Cấm xe súc vật kéo,2,1,1,0
+P.115,Hạn chế trọng tải toàn bộ xe,103,9,9,0
+P.116,Hạn chế tải trọng trục xe,30,3,3,0
+P.117,Hạn chế chiều cao,70,7,7,0
+P.118,Hạn chế chiều ngang xe,33,1,1,0
+P.119,Hạn chế chiều dài xe,17,1,1,0
+P.120,Hạn chế chiều dài xe kéo rơ-moóc/sơ-mi rơ-moóc,6,1,1,0
+P.121,Cự ly tối thiểu giữa hai xe,27,2,2,0
+P.123a,Cấm rẽ trái,115,11,11,0
+P.123b,Cấm rẽ phải,97,10,10,0
+P.124a,Cấm quay đầu xe,82,8,8,0
+P.124b,Cấm ô tô quay đầu xe,25,2,2,0
+P.124c,Cấm rẽ trái và quay đầu xe,54,5,5,0
+P.124d,Cấm rẽ phải và quay đầu xe,3,1,1,0
+P.124e,Cấm ô tô rẽ trái và quay đầu xe,0,0,0,5
+P.125,Cấm vượt,21,1,1,0
+P.126,Cấm xe ô tô tải vượt,0,0,0,20
+P.127_100,Tốc độ tối đa cho phép 100 km/h,2,1,1,0
+P.127_30,Tốc độ tối đa cho phép 30 km/h,8,1,1,0
+P.127_35,Tốc độ tối đa cho phép 35 km/h,0,0,0,1
+P.127_40,Tốc độ tối đa cho phép 40 km/h,65,8,8,0
+P.127_50,Tốc độ tối đa cho phép 50 km/h,47,5,5,0
+P.127_60,Tốc độ tối đa cho phép 60 km/h,70,6,6,0
+P.127_70,Tốc độ tối đa cho phép 70 km/h,6,1,1,0
+P.127_80,Tốc độ tối đa cho phép 80 km/h,22,2,2,0
+P.127_90,Tốc độ tối đa cho phép 90 km/h,0,0,0,2
+P.127a,Tốc độ tối đa cho phép về ban đêm,0,0,0,6
+P.127b,Tốc độ tối đa trên từng làn đường,0,0,0,3
+P.127c,"Tốc độ tối đa theo phương tiện, trên từng làn đường",32,2,2,0
+P.128,Cấm sử dụng còi,15,2,2,0
+P.129,Kiểm tra,32,1,1,0
+P.130,Cấm dừng xe và đỗ xe,271,24,24,0
+P.131a,Cấm đỗ xe,224,20,20,0
+P.131b,Cấm đỗ xe vào ngày lẻ,14,2,2,0
+P.131c,Cấm đỗ xe vào ngày chẵn,75,8,8,0
+P.132,Nhường đường cho xe cơ giới đi ngược chiều qua đường hẹp,0,0,0,20
+P.136,Cấm đi thẳng,16,1,1,0
+P.137,"Cấm rẽ trái, rẽ phải",43,3,3,0
+P.138,"Cấm đi thẳng, rẽ trái",11,2,2,0
+P.139,"Cấm đi thẳng, rẽ phải",40,5,5,0
+P.140,Cấm xe công nông và các loại xe tương tự,0,0,0,21
+R.122,Dừng lại,28,3,3,0
+R.301a,Hướng đi phải theo – đi thẳng,25,3,3,0
+R.301b,Hướng đi phải theo – rẽ phải,21,3,3,0
+R.301c,Hướng đi phải theo – rẽ trái,48,6,6,0
+R.301d,Hướng đi phải theo – rẽ phải (sau giao),2,1,1,0
+R.301e,Hướng đi phải theo – rẽ trái (sau giao),12,1,1,0
+R.301f,Hướng đi phải theo – đi thẳng hoặc rẽ phải,0,0,0,22
+R.301g,Hướng đi phải theo – đi thẳng hoặc rẽ trái,0,0,0,21
+R.301h,Hướng đi phải theo – rẽ trái hoặc rẽ phải,0,0,0,19
+R.302a,Phải đi vòng sang bên phải,93,10,10,0
+R.302b,Phải đi vòng sang bên trái,12,2,2,0
+R.302c,Được đi vòng sang hai bên,0,0,0,3
+R.303,Nơi giao nhau chạy theo vòng xuyến,37,3,3,0
+R.304,Đường dành cho xe thô sơ,30,3,3,0
+R.305,Đường dành cho người đi bộ,27,1,1,0
+R.306,Tốc độ tối thiểu cho phép,47,5,5,0
+R.307,Hết tốc độ tối thiểu cho phép,42,5,5,0
+R.308,Tuyến đường cầu vượt cắt qua,40,4,4,0
+R.309,Ấn còi,56,6,6,0
+R.310a,Xe chở hàng nguy hiểm phải đi theo hướng (rẽ trái),0,0,0,3
+R.310b,Xe chở hàng nguy hiểm phải đi theo hướng (đi thẳng),0,0,0,1
+R.310c,Xe chở hàng nguy hiểm phải đi theo hướng (rẽ phải),0,0,0,3
+R.403a,Đường dành cho xe ô tô,59,6,6,0
+R.403b,"Đường dành cho xe ô tô, xe máy",18,2,2,0
+R.404a,Hết đường dành cho xe ô tô,0,0,0,3
+R.404b,"Hết đường dành cho xe ô tô, xe máy",0,0,0,1
+R.411,Hướng đi trên mỗi làn đường phải theo,54,5,5,0
+R.412a,Làn đường dành cho xe ô tô khách,0,0,0,3
+R.412b,Làn đường dành cho xe ô tô con,21,1,1,0
+R.412c,Làn đường dành cho xe ô tô tải,0,0,0,3
+R.412d,Làn đường dành cho xe mô tô,0,0,0,1
+R.412f,Làn đường dành cho xe ô tô,0,0,0,3
+R.412i,Hết làn đường dành cho xe ô tô khách,0,0,0,3
+R.412j,Hết làn đường dành cho xe ô tô con,0,0,0,3
+R.412k,Hết làn đường dành cho xe ô tô tải,0,0,0,1
+R.412l,Hết làn đường dành cho xe mô tô,0,0,0,3
+R.412n,Hết làn đường dành cho xe ô tô,0,0,0,3
+R.415,Biển gộp làn đường theo phương tiện,105,11,11,0
+R.420,Bắt đầu khu đông dân cư,28,3,3,0
+R.421,Hết khu đông dân cư,0,0,0,3
+"R.E,10a",Hết cấm đỗ xe trong khu vực,0,0,0,3
+"R.E,10c",Hết khu vực đỗ xe,0,0,0,1
+"R.E,10d",Hết hạn chế tốc độ tối đa trong khu vực,0,0,0,3
+"R.E,11a",Đường hầm,0,0,0,3
+"R.E,11b",Kết thúc đường hầm,0,0,0,3
+"R.E,9a",Cấm đỗ xe trong khu vực,0,0,0,3
+"R.E,9b",Cấm đỗ xe theo giờ trong khu vực,0,0,0,1
+"R.E,9c",Khu vực đỗ xe,0,0,0,1
+"R.E,9d",Hạn chế tốc độ tối đa trong khu vực,0,0,0,3
+S.501,Phạm vi tác dụng của biển,65,6,6,0
+S.501+S.508a,Phạm vi tác dụng + thời gian,0,0,0,4
+S.502,Khoảng cách đến đối tượng báo hiệu,16,2,2,0
+S.503,Hướng tác dụng của biển,62,6,6,0
+S.505a,Loại xe,99,8,8,0
+S.505a+S.508a,Loại xe + thời gian,62,6,6,0
+S.505b,Loại xe hạn chế qua cầu,25,2,2,0
+S.505c,Tải trọng trục hạn chế qua cầu,13,1,1,0
+S.506,Hướng đường ưu tiên,10,1,1,0
+S.507,Hướng rẽ,49,5,5,0
+S.508a,Biểu thị thời gian,158,13,13,0
+S.508b,Biểu thị thời gian (theo ngày/giờ),0,0,0,3
+S.509a,Thuyết minh biển chính – chiều cao an toàn,21,2,2,0
+S.509b,Thuyết minh biển chính,63,6,6,0
+W.201a,Chỗ ngoặt nguy hiểm vòng bên trái,64,4,4,0
+W.201b,Chỗ ngoặt nguy hiểm vòng bên phải,41,2,2,0
+W.201c,Chỗ ngoặt nguy hiểm có nguy cơ lật xe,0,0,0,4
+W.202,Nhiều chỗ ngoặt nguy hiểm liên tiếp,66,7,7,0
+W.203a,Đường bị thu hẹp cả hai bên,11,1,1,0
+W.203b,Đường bị thu hẹp về phía trái,17,1,1,0
+W.203c,Đường bị thu hẹp về phía phải,5,1,1,0
+W.204,Đường hai chiều,22,1,1,0
+W.205a,Đường giao nhau cùng cấp (ngã tư),36,2,2,0
+W.205b,Đường giao nhau (ngã ba phía trái),30,2,2,0
+W.205c,Đường giao nhau (ngã ba phía phải),42,4,4,0
+W.205d,Đường giao nhau (ngã ba chữ T),11,1,1,0
+W.205e,Đường giao nhau (ngã ba chữ Y),4,1,1,0
+W.206,Giao nhau chạy theo vòng xuyến,8,1,1,0
+W.207a,Giao nhau với đường không ưu tiên (ngã tư),0,0,0,20
+W.207b,Giao nhau với đường không ưu tiên (bên phải),92,7,7,0
+W.207c,Giao nhau với đường không ưu tiên (bên trái),8,1,1,0
+W.208,Giao nhau với đường ưu tiên,21,2,2,0
+W.209,Giao nhau có tín hiệu đèn,14,1,1,0
+W.210,Giao nhau với đường sắt có rào chắn,24,1,1,0
+W.211a,Giao nhau với đường sắt không có rào chắn,17,1,1,0
+W.211b,Giao nhau với đường tàu điện,0,0,0,1
+W.212,Cầu hẹp,1,1,1,0
+W.213,Cầu tạm,8,1,1,0
+W.214,"Cầu quay, cầu cất",9,1,1,0
+W.215a,"Kè, vực sâu phía trước",30,1,1,0
+W.215b,"Kè, vực sâu bên phải",0,0,0,1
+W.215c,"Kè, vực sâu bên trái",0,0,0,1
+W.216,Đường ngầm,21,2,2,0
+W.217,Bến phà,6,1,1,0
+W.218,Cửa chui,2,1,1,0
+W.219,Dốc xuống nguy hiểm,10,1,1,0
+W.220,Dốc lên nguy hiểm,16,1,1,0
+W.221,Đường không bằng phẳng (lồi lõm / gồ giảm tốc),43,3,3,0
+W.222a,Đường trơn,25,1,1,0
+W.222b,Lề đường nguy hiểm,0,0,0,1
+W.223,Vách núi nguy hiểm,4,1,1,0
+W.224,Đường người đi bộ cắt ngang,114,10,10,0
+W.225,Trẻ em,16,1,1,0
+W.226,Đường người đi xe đạp cắt ngang,36,1,1,0
+W.227,Công trường,27,2,2,0
+W.228,Đá lở,59,2,2,0
+W.228c,Sỏi đá bắn lên,0,0,0,3
+W.229,Dải máy bay lên xuống,30,1,1,0
+W.230,Gia súc,14,1,1,0
+W.231,Thú rừng vượt qua đường,11,1,1,0
+W.232,Gió ngang,3,1,1,0
+W.233,Nguy hiểm khác,20,1,1,0
+W.234,Giao nhau với đường hai chiều,10,1,1,0
+W.235,Đường đôi,12,1,1,0
+W.236,Kết thúc đường đôi,0,0,0,19
+W.237,Cầu vồng,9,1,1,0
+W.238,Đường cao tốc phía trước,9,1,1,0
+W.239a,Đường cáp điện ở phía trên,13,1,1,0
+W.239b,Chiều cao tĩnh không thực tế,16,1,1,0
+W.240,Đường hầm,20,1,1,0
+W.241,Ùn tắc giao thông,0,0,0,3
+W.242,Nơi đường sắt giao với đường bộ,31,3,3,0
+W.243,Nơi đường sắt giao không vuông góc với đường bộ,41,1,1,0
+W.244,Đoạn đường hay xảy ra tai nạn,10,1,1,0
+W.245a,Đi chậm,109,10,10,0
+W.245b,Đi chậm (song ngữ),0,0,0,3
+W.246a,Chú ý chướng ngại vật – vòng tránh ra hai bên,25,2,2,0
+W.246b,Chú ý chướng ngại vật – vòng tránh sang bên trái,8,1,1,0
+W.246c,Chú ý chướng ngại vật – vòng tránh sang bên phải,10,1,1,0

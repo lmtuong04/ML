@@ -1,0 +1,5 @@
+backend/ketqua/
+*.zip
+*.db
+__pycache__/
+.venv/

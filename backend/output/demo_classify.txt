@@ -1,0 +1,24 @@
+================================================================================
+YOLO CLASSIFICATION RESULTS
+Model: output/ket_qua_train/best.pt
+Total images: 2
+================================================================================
+
+File: anh-1-5139.jpg
+  Top 5 predictions:
+    #1: I.439 - Tên cầu (confidence: 0.4559) <<< BEST
+    #2: I.423 - Vị trí người đi bộ sang ngang (confidence: 0.2870)
+    #3: R.301a - Hướng đi phải theo – đi thẳng (confidence: 0.0960)
+    #4: I.424c - Hầm chui cho người đi bộ (confidence: 0.0608)
+    #5: S.505a+S.508a - Loại xe + thời gian (confidence: 0.0232)
+
+--------------------------------------------------------------------------------
+File: tải xuống.jpg
+  Top 5 predictions:
+    #1: P.124a - Cấm quay đầu xe (confidence: 0.9994) <<< BEST
+    #2: P.124b - Cấm ô tô quay đầu xe (confidence: 0.0005)
+    #3: P.103b - Cấm xe ô tô rẽ phải (confidence: 0.0001)
+    #4: P.124c - Cấm rẽ trái và quay đầu xe (confidence: 0.0000)
+    #5: P.123a - Cấm rẽ trái (confidence: 0.0000)
+
+--------------------------------------------------------------------------------
