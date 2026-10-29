@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Task 4 – Layout &amp; điều hướng (mockup)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --ink:#12161D;--muted:#4B5563;--line:#E3E6EB;--bg:#F5F6F8;--surface:#FFFFFF;
+  --accent:#1846A8;--accent-soft:#EAF0FC;--skeleton:#EEF1F5;
+  --pill-bg:#ECFDF3;--pill-fg:#166534;--pill-border:#BBE5C9;--dot:#16A34A;
+}
+[data-status="checking"]{--pill-bg:#F3F4F6;--pill-fg:#374151;--pill-border:#D9DCE1;--dot:#6B7280}
+[data-status="loading"]{--pill-bg:#FFF7E6;--pill-fg:#8A3B0C;--pill-border:#F5D9A8;--dot:#D97706}
+[data-status="offline"]{--pill-bg:#FEF2F2;--pill-fg:#991B1B;--pill-border:#F5C2C2;--dot:#DC2626}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Be Vietnam Pro',system-ui,sans-serif}
+button{font-family:inherit}
+.app{min-height:100vh;display:flex;flex-direction:column}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.mono{font-family:'JetBrains Mono',monospace}
+
+/* Header */
+header{position:sticky;top:0;z-index:10;background:var(--surface);border-bottom:1px solid var(--line)}
+.header-in{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;padding-top:12px;padding-bottom:12px}
+.brand{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none}
+.logo{width:40px;height:40px;border-radius:10px;background:var(--accent);display:flex;align-items:center;justify-content:center;flex:none}
+.brand-name{font-size:17px;font-weight:700;line-height:1.2}
+.brand-sub{font-size:12px;color:var(--muted)}
+.nav{display:flex;flex-wrap:wrap;gap:4px;flex:1 1 auto}
+.nav a{min-height:44px;display:flex;align-items:center;gap:8px;padding:0 14px;border-radius:8px;font-size:14px;font-weight:600;color:#3B4452;text-decoration:none}
+.nav a:hover{background:#F1F3F6}
+.nav a[aria-current="page"]{background:var(--accent-soft);color:var(--accent)}
+
+.status{position:relative}
+.pill{min-height:40px;display:flex;align-items:center;gap:10px;padding:0 14px;border-radius:999px;cursor:pointer;font-size:13px;font-weight:600;border:1px solid var(--pill-border);background:var(--pill-bg);color:var(--pill-fg)}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--dot);flex:none}
+[data-status="loading"] .dot{animation:pulse 1.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(217,119,6,.55)}70%{box-shadow:0 0 0 7px rgba(217,119,6,0)}100%{box-shadow:0 0 0 0 rgba(217,119,6,0)}}
+.pill-sub{font-weight:400}
+.popover{position:absolute;right:0;top:calc(100% + 8px);width:300px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(18,22,29,.12);padding:16px;display:flex;flex-direction:column;gap:12px;z-index:20}
+.popover[hidden]{display:none}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;font-size:13px}
+.kv .k{color:var(--muted)}
+.hint{font-size:12px;color:var(--muted);line-height:1.5;margin:0}
+.btn-outline{min-height:40px;border-radius:8px;border:1px solid #C9D2E3;background:#fff;color:var(--accent);font-size:13px;font-weight:600;cursor:pointer}
+
+/* Banner */
+.banner{border-bottom:1px solid var(--pill-border);background:var(--pill-bg);color:var(--pill-fg)}
+.banner[hidden]{display:none}
+.banner-in{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;padding-top:12px;padding-bottom:12px}
+.banner-text{flex:1 1 320px;min-width:0}
+.banner-title{font-size:14px;font-weight:600}
+.banner-desc{font-size:13px;margin-top:2px;line-height:1.5}
+.progress{width:160px;height:6px;border-radius:999px;background:#F5D9A8;overflow:hidden}
+.progress span{display:block;width:40%;height:100%;border-radius:999px;background:#D97706;animation:bar 1.6s ease-in-out infinite}
+@keyframes bar{0%{transform:translateX(-100%)}100%{transform:translateX(260%)}}
+.btn-retry{min-height:40px;display:flex;align-items:center;gap:8px;padding:0 16px;border-radius:8px;border:1px solid #991B1B;background:#fff;color:#991B1B;font-size:13px;font-weight:600;cursor:pointer}
+
+/* Content */
+main{flex:1;width:100%;padding-top:32px;padding-bottom:48px}
+h1{margin:0;font-size:28px;font-weight:700}
+.lead{margin:6px 0 0;font-size:15px;color:var(--muted)}
+.row{display:flex;flex-wrap:wrap;gap:24px;margin-top:24px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px;min-width:0}
+.card h2{margin:0 0 16px;font-size:16px;font-weight:600}
+.drop{min-height:300px;border:2px dashed #B8C3D6;border-radius:12px;background:#FAFBFD;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center}
+.drop.disabled{opacity:.55}
+.icon-circle{width:56px;height:56px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center}
+.btn-primary{min-height:44px;padding:0 20px;border:0;border-radius:8px;background:var(--accent);color:#fff;font-size:14px;font-weight:600;cursor:pointer}
+.btn-primary:disabled{cursor:not-allowed}
+.upload-hint{margin:12px 0 0;font-size:13px;font-weight:500;color:var(--pill-fg)}
+.sk{border-radius:6px;background:var(--skeleton)}
+.badge{display:inline-block;font-size:12px;font-weight:600;color:#8A3B0C;background:#FFF7E6;border:1px solid #F5D9A8;padding:4px 10px;border-radius:999px}
+.placeholder{margin-top:24px;min-height:380px;border:2px dashed #B8C3D6;border-radius:16px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center}
+.steps{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.step{flex:1 1 180px;border:1px solid var(--line);border-radius:12px;padding:14px;background:#FAFBFD}
+.step.model{border-color:#C9D6F2;background:var(--accent-soft)}
+.step small{font-size:12px;color:var(--muted)}
+.step.model small{color:var(--accent)}
+.step div{font-size:14px;font-weight:600;margin-top:4px}
+.table-box{overflow-x:auto}
+table{width:100%;min-width:520px;border-collapse:collapse;font-size:14px}
+th{padding:10px 12px;border-bottom:1px solid var(--line);font-weight:600;text-align:left;color:var(--muted);font-size:12px}
+td{padding:12px;border-bottom:1px solid #EEF1F5}
+td+td{color:var(--muted)}
+tr:last-child td{border-bottom:0}
+
+footer{border-top:1px solid var(--line);background:var(--surface)}
+.footer-in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding-top:14px;padding-bottom:14px;font-size:12px;color:var(--muted)}
+
+/* Bảng điều khiển demo — chỉ có trong mockup */
+.demo{position:fixed;left:16px;bottom:16px;z-index:50;background:#12161D;color:#fff;border-radius:12px;padding:10px 12px;font-size:12px;display:flex;align-items:center;gap:8px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.demo select{font-family:inherit;font-size:12px;padding:6px;border-radius:6px;border:0}
+
+/* Mobile */
+@media (max-width:720px){
+  .wrap{padding:0 16px}
+  .header-in{justify-content:space-between;flex-wrap:nowrap}
+  .logo{width:34px;height:34px}
+  .brand-name{font-size:16px}
+  .brand-sub,.pill-sub,.pill .chev{display:none}
+  .pill{min-height:36px;font-size:12px;padding:0 12px}
+  .popover{position:fixed;left:16px;right:16px;top:64px;width:auto}
+  .nav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--surface);border-top:1px solid var(--line);gap:0;flex-wrap:nowrap;padding-bottom:env(safe-area-inset-bottom)}
+  .nav a{flex:1;flex-direction:column;justify-content:center;gap:4px;min-height:60px;border-radius:0;font-size:11px;border-top:2px solid transparent}
+  .nav a[aria-current="page"]{background:none;border-top-color:var(--accent)}
+  main{padding-top:20px;padding-bottom:96px}
+  h1{font-size:22px}
+  .progress{display:none}
+  .drop{min-height:240px}
+  .btn-primary{width:100%;min-height:48px}
+  footer{display:none}
+  .demo{bottom:76px;left:auto;right:16px}
+}
+</style>
+</head>
+<body>
+<div class="app" id="app" data-status="checking">
+
+<header>
+  <div class="wrap header-in">
+    <a class="brand" href="#/">
+      <span class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3 22 20H2Z"/><path d="M12 9v5"/><path d="M12 17h.01"/></svg></span>
+      <span><span class="brand-name" style="display:block">Nhận diện Biển báo</span><span class="brand-sub">Biển báo giao thông Việt Nam · YOLO</span></span>
+    </a>
+
+    <nav class="nav" aria-label="Điều hướng chính">
+      <a href="#/" data-route="/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg>Nhận diện ảnh</a>
+      <a href="#/camera" data-route="/camera"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Camera</a>
+      <a href="#/about" data-route="/about"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>Giới thiệu</a>
+    </nav>
+
+    <div class="status">
+      <button class="pill" id="pill" aria-expanded="false" aria-controls="popover" aria-label="Trạng thái server, bấm để xem chi tiết">
+        <span class="dot"></span><span id="pillLabel">Đang kiểm tra…</span><span class="pill-sub" id="pillSub"></span>
+        <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div class="popover" id="popover" hidden>
+        <div style="font-size:14px;font-weight:700">Trạng thái backend</div>
+        <div class="kv">
+          <span class="k">Endpoint</span><span class="mono">GET /health</span>
+          <span class="k">Phản hồi</span><span class="mono" id="dHttp">—</span>
+          <span class="k">model_loaded</span><span class="mono" id="dModel">—</span>
+          <span class="k">Lần kiểm tra</span><span id="dChecked">—</span>
+        </div>
+        <p class="hint">App tự gọi lại /health định kỳ khi đang mở, nên trạng thái tự cập nhật khi backend tắt hoặc bật lại.</p>
+        <button class="btn-outline" data-retry>Kiểm tra lại ngay</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="banner" id="banner" role="status" hidden>
+  <div class="wrap banner-in">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 22 20H2Z"/><path d="M12 9v5"/><path d="M12 17h.01"/></svg>
+    <div class="banner-text"><div class="banner-title" id="bTitle"></div><div class="banner-desc" id="bText"></div></div>
+    <div class="progress" id="bProgress" aria-hidden="true"><span></span></div>
+    <button class="btn-retry" id="bRetry" data-retry><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>Thử lại</button>
+  </div>
+</div>
+
+<main class="wrap">
+  <!-- / : Nhận diện ảnh -->
+  <section data-page="/">
+    <h1>Nhận diện biển báo từ ảnh</h1>
+    <p class="lead">Tải ảnh đường phố lên, hệ thống phát hiện và phân loại biển báo trong ảnh.</p>
+    <div class="row">
+      <div class="card" style="flex:1 1 420px">
+        <div class="drop" id="drop">
+          <span class="icon-circle"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 16v4h16v-4"/></svg></span>
+          <div style="font-size:16px;font-weight:600">Kéo thả ảnh vào đây</div>
+          <div style="font-size:13px;color:var(--muted)">JPG hoặc PNG</div>
+          <button class="btn-primary" id="pickBtn">Chọn ảnh</button>
+        </div>
+        <p class="upload-hint" id="uploadHint" hidden></p>
+      </div>
+      <div class="card" style="flex:1 1 340px;display:flex;flex-direction:column;gap:14px">
+        <h2 style="margin:0">Kết quả</h2>
+        <div class="sk" style="height:170px;border-radius:10px"></div>
+        <div class="sk" style="height:12px;width:80%"></div>
+        <div class="sk" style="height:12px;width:62%"></div>
+        <div class="sk" style="height:12px;width:70%"></div>
+        <p class="hint">Khung giữ chỗ — phần kết quả làm ở task sau.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- /camera : trang tạm -->
+  <section data-page="/camera" hidden>
+    <h1>Camera trực tiếp</h1>
+    <p class="lead">Nhận diện biển báo theo thời gian thực từ webcam.</p>
+    <div class="placeholder">
+      <span class="icon-circle"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span>
+      <span class="badge">Trang tạm</span>
+      <div style="font-size:15px;color:#3B4452">Nội dung trang Camera sẽ làm ở Task 9.</div>
+    </div>
+  </section>
+
+  <!-- /about : trang tạm -->
+  <section data-page="/about" hidden>
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px">
+      <h1>Giới thiệu</h1><span class="badge">Trang tạm — hoàn thiện ở Task 11</span>
+    </div>
+    <p class="lead">Cách hệ thống xử lý một ảnh và ý nghĩa các mức cảnh báo.</p>
+    <div class="card" style="margin-top:24px">
+      <h2>Pipeline</h2>
+      <div class="steps">
+        <div class="step"><small>Bước 1</small><div>Ảnh đầu vào</div></div>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        <div class="step model"><small>Bước 2 · YOLO #1</small><div>Phát hiện biển báo</div></div>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        <div class="step model"><small>Bước 3 · YOLO #2</small><div>Phân loại chi tiết</div></div>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6B7280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        <div class="step"><small>Bước 4</small><div>Gán mức cảnh báo</div></div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:20px">
+      <h2>Bảng mức cảnh báo</h2>
+      <div class="table-box">
+        <table>
+          <thead><tr><th>Mức</th><th>Nhóm biển</th><th>Gợi ý cho người lái</th></tr></thead>
+          <tbody>
+            <tr><td>[MỨC 1]</td><td>[NHÓM BIỂN]</td><td>[HÀNH ĐỘNG]</td></tr>
+            <tr><td>[MỨC 2]</td><td>[NHÓM BIỂN]</td><td>[HÀNH ĐỘNG]</td></tr>
+            <tr><td>[MỨC 3]</td><td>[NHÓM BIỂN]</td><td>[HÀNH ĐỘNG]</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-in">
+    <span>Nhận diện Biển báo · đồ án</span>
+    <span class="mono" id="apiLabel">API: [API_BASE_URL]</span>
+  </div>
+</footer>
+</div>
+
+<!-- Bảng điều khiển demo: chỉ dùng để xem mockup, không có trong app thật -->
+<label class="demo">Demo trạng thái
+  <select id="demoSelect">
+    <option value="checking">Đang kiểm tra</option>
+    <option value="online" selected>Sẵn sàng</option>
+    <option value="loading">Đang nạp model</option>
+    <option value="offline">Mất kết nối</option>
+  </select>
+</label>
+
+<script>
+/*
+  Cách dùng:
+  - Mở file trực tiếp: chạy ở chế độ demo, đổi trạng thái bằng ô "Demo trạng thái".
+  - Thêm ?api=http://localhost:8000 vào URL: gọi GET {api}/health thật mỗi 10 giây
+    (backend cần bật CORS). Response kỳ vọng: { "model_loaded": true|false, ... }
+*/
+const STATES = {
+  checking:{label:'Đang kiểm tra…',sub:'',http:'đang chờ…',model:'—',banner:null,hint:'Đang kết nối tới server…'},
+  online:{label:'Server hoạt động',sub:'· 2/2 model',http:'200 OK',model:'true',banner:null,hint:''},
+  loading:{label:'Đang nạp model',sub:'· vui lòng chờ',http:'200 OK',model:'false',
+    banner:{title:'Server đã chạy, đang nạp 2 model YOLO',text:'Lần khởi động đầu có thể mất một lúc. App sẽ tự sẵn sàng, không cần tải lại trang.'},
+    hint:'Nút chọn ảnh sẽ bật khi model nạp xong.'},
+  offline:{label:'Mất kết nối',sub:'',http:'không phản hồi',model:'—',
+    banner:{title:'Không kết nối được tới server',text:'Kiểm tra backend đã bật chưa. App sẽ tự kết nối lại khi server phản hồi.'},
+    hint:'Không thể gửi ảnh khi mất kết nối server.'}
+};
+const $ = (id) => document.getElementById(id);
+const app = $('app');
+const api = new URLSearchParams(location.search).get('api');
+const POLL_MS = 10000;
+let timer = null;
+
+function setStatus(key){
+  const s = STATES[key];
+  app.dataset.status = key;
+  $('pillLabel').textContent = s.label;
+  $('pillSub').textContent = s.sub;
+  $('dHttp').textContent = s.http;
+  $('dModel').textContent = s.model;
+  $('dChecked').textContent = key === 'checking' ? 'đang gửi yêu cầu' : new Date().toLocaleTimeString('vi-VN');
+  $('banner').hidden = !s.banner;
+  if (s.banner){ $('bTitle').textContent = s.banner.title; $('bText').textContent = s.banner.text; }
+  $('bProgress').hidden = key !== 'loading';
+  $('bRetry').hidden = key !== 'offline';
+  const ready = key === 'online';
+  $('pickBtn').disabled = !ready;
+  $('drop').classList.toggle('disabled', !ready);
+  $('uploadHint').hidden = ready;
+  $('uploadHint').textContent = s.hint;
+  $('demoSelect').value = key;
+}
+
+async function checkHealth(){
+  if (!api){ return; }
+  try{
+    const ctrl = new AbortController();
+    const t = setTimeout(() => ctrl.abort(), 5000);
+    const res = await fetch(api.replace(/\/$/,'') + '/health', {signal: ctrl.signal});
+    clearTimeout(t);
+    if (!res.ok) throw new Error(res.status);
+    const data = await res.json();
+    setStatus(data.model_loaded ? 'online' : 'loading');
+  }catch(e){ setStatus('offline'); }
+}
+
+function retry(){
+  $('popover').hidden = true; $('pill').setAttribute('aria-expanded','false');
+  setStatus('checking');
+  if (api) checkHealth(); else setTimeout(() => setStatus('online'), 1200);
+}
+
+/* Router theo hash: #/  #/camera  #/about */
+function route(){
+  let path = location.hash.replace(/^#/, '') || '/';
+  if (!['/','/camera','/about'].includes(path)) path = '/';
+  document.querySelectorAll('[data-page]').forEach(el => el.hidden = el.dataset.page !== path);
+  document.querySelectorAll('.nav a').forEach(a => {
+    if (a.dataset.route === path) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
+  });
+  $('popover').hidden = true; $('pill').setAttribute('aria-expanded','false');
+  window.scrollTo(0,0);
+}
+
+$('pill').addEventListener('click', () => {
+  const open = $('popover').hidden;
+  $('popover').hidden = !open;
+  $('pill').setAttribute('aria-expanded', String(open));
+});
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('.status')){ $('popover').hidden = true; $('pill').setAttribute('aria-expanded','false'); }
+});
+document.querySelectorAll('[data-retry]').forEach(b => b.addEventListener('click', retry));
+$('demoSelect').addEventListener('change', (e) => setStatus(e.target.value));
+window.addEventListener('hashchange', route);
+
+route();
+setStatus('checking');
+if (api){
+  $('apiLabel').textContent = 'API: ' + api;
+  document.querySelector('.demo').style.display = 'none';
+  checkHealth();
+  timer = setInterval(checkHealth, POLL_MS);
+} else {
+  setTimeout(() => setStatus('online'), 1200);
+}
+</script>
+</body>
+</html>
