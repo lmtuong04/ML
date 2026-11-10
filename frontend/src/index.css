@@ -165,6 +165,16 @@ h1 { margin: 0; font-size: 28px; font-weight: 700; }
 .sk-line { height: 12px; }
 
 /* ===== Upload (T5) ===== */
+.predict-button { margin-top: 16px; width: 100%; }
+.btn-primary:disabled { opacity: .55; cursor: not-allowed; }
+.result-message { margin: 0; overflow-wrap: anywhere; }
+.success-message { color: var(--ok-fg); }
+.prediction-skeleton { display: grid; gap: 14px; }
+.prediction-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.prediction-list li { padding: 14px; border: 1px solid var(--line); border-radius: 10px; overflow-wrap: anywhere; }
+.prediction-list strong { display: block; margin-bottom: 8px; }
+.prediction-list p { margin: 8px 0; }
+
 .drop { min-height: 300px; border: 2px dashed var(--dashed); border-radius: 12px; background: var(--surface-2); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 24px; text-align: center; transition: border-color 0.15s, background 0.15s; }
 .drop.dragging { border-color: var(--accent); background: var(--accent-soft); }
 .drop-title { font-size: 16px; font-weight: 600; }
