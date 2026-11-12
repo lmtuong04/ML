@@ -1,4 +1,7 @@
+import { DetectionOverlay } from '../components/DetectionOverlay'
 import { ImageUpload } from '../components/ImageUpload'
+import { ResultsTable } from '../components/ResultsTable'
+import { WarningBanner } from '../components/WarningBanner'
 import { useHealth } from '../health/context'
 import { usePrediction } from '../hooks/usePrediction'
 
@@ -63,19 +66,10 @@ export default function DetectPage() {
           {state.status === 'error' && <p className="upload-error" role="alert">{state.message}</p>}
           {state.status === 'success' && (
             <>
+              <WarningBanner signs={state.result.signs} />
+              {file && <DetectionOverlay file={file} signs={state.result.signs} />}
               <p className="hint">Thời gian xử lý: {state.result.inference_time_ms.toLocaleString('vi-VN')} ms</p>
-              {state.result.signs.length > 0 && (
-                <ul className="prediction-list">
-                  {state.result.signs.map((sign) => (
-                    <li key={sign.sign_id}>
-                      <strong>{sign.code} — {sign.name}</strong>
-                      <span className={`level level-${sign.level}`}>{sign.level_name}</span>
-                      <p>{sign.warning}</p>
-                      <span className="hint">Độ tin cậy: {(sign.confidence * 100).toFixed(1)}%</span>
-                    </li>
-                  ))}
-                </ul>
-              )}
+              <ResultsTable signs={state.result.signs} />
             </>
           )}
         </div>
