@@ -11,13 +11,15 @@ import io
 import os
 import time
 import threading
+import wave
 from dataclasses import asdict
+from functools import lru_cache
 
 import cv2
 import numpy as np
-from fastapi import FastAPI, File, UploadFile, HTTPException
+from fastapi import FastAPI, File, UploadFile, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import StreamingResponse
+from fastapi.responses import Response, StreamingResponse
 from PIL import Image, ImageDraw, ImageFont
 from starlette.concurrency import run_in_threadpool
 
@@ -30,6 +32,9 @@ DETECTOR_PATH = os.path.join(BASE_DIR, "models", "detector", "best.pt")
 CLASSIFIER_PATH = os.path.join(BASE_DIR, "models", "classifier", "best.pt")
 CLASS_NAMES_PATH = os.path.join(BASE_DIR, "models", "classifier", "class_names.json")
 VN_NAMES_CSV = os.path.join(BASE_DIR, "data", "Vietnam Traffic Signs QCVN41", "thong_ke_lop.csv")
+# Giọng đọc tiếng Việt offline (Piper). Tải về backend/models/tts/:
+#   https://huggingface.co/rhasspy/piper-voices/tree/main/vi/vi_VN/vais1000/medium
+TTS_MODEL_PATH = os.path.join(BASE_DIR, "models", "tts", "vi_VN-vais1000-medium.onnx")
 
 # === Khởi tạo app ===
 app = FastAPI(
@@ -48,6 +53,7 @@ app.add_middleware(
 # === Load pipeline khi khởi động ===
 pipeline: TrafficSignPipeline = None
 _inference_lock = threading.Lock()
+tts_voice = None  # None nếu chưa cài piper-tts hoặc thiếu model giọng
 
 
 def run_prediction(img):
@@ -64,13 +70,28 @@ def run_prediction(img):
 
 @app.on_event("startup")
 def load_models():
-    global pipeline
+    global pipeline, tts_voice
     pipeline = TrafficSignPipeline(
         detector_path=DETECTOR_PATH,
         classifier_path=CLASSIFIER_PATH,
         class_names_path=CLASS_NAMES_PATH,
         vn_names_csv=VN_NAMES_CSV,
     )
+    try:
+        from piper import PiperVoice
+        tts_voice = PiperVoice.load(TTS_MODEL_PATH)
+        print(f"Loaded TTS voice: {TTS_MODEL_PATH}")
+    except Exception as e:  # TTS là tuỳ chọn: thiếu thì frontend chỉ phát tiếng báo
+        print(f"TTS không khả dụng: {e}")
+
+
+@lru_cache(maxsize=256)
+def synthesize_wav(text: str) -> bytes:
+    """Đọc câu tiếng Việt thành WAV. Cache vì các câu cảnh báo lặp lại nhiều."""
+    buf = io.BytesIO()
+    with wave.open(buf, "wb") as w:
+        tts_voice.synthesize_wav(text, w)
+    return buf.getvalue()
 
 
 # === Font cho vẽ ảnh ===
@@ -104,6 +125,7 @@ def root():
             "/predict": "POST - Upload ảnh, trả JSON kết quả nhận diện",
             "/predict/image": "POST - Upload ảnh, trả ảnh có vẽ bounding box",
             "/health": "GET - Kiểm tra trạng thái server",
+            "/tts": "GET ?text=... - Đọc câu tiếng Việt, trả audio/wav",
             "/docs": "GET - API documentation",
         }
     }
@@ -114,9 +136,22 @@ def health():
     return {
         "status": "ok",
         "model_loaded": pipeline is not None,
+        "tts_loaded": tts_voice is not None,
         "detector": DETECTOR_PATH,
         "classifier": CLASSIFIER_PATH,
     }
+
+
+@app.get("/tts")
+def tts(text: str = Query(..., min_length=1, max_length=300)):
+    """Đọc câu cảnh báo bằng giọng tiếng Việt offline → audio/wav.
+
+    Dùng khi trình duyệt không có giọng tiếng Việt (vd Chrome trên Windows chưa cài giọng).
+    """
+    if tts_voice is None:
+        raise HTTPException(503, "Server chưa có giọng đọc tiếng Việt (cần cài piper-tts và tải model giọng).")
+    audio = synthesize_wav(" ".join(text.split()))
+    return Response(audio, media_type="audio/wav", headers={"Cache-Control": "public, max-age=86400"})
 
 
 @app.post("/predict")

@@ -67,3 +67,22 @@ export function bboxToPercent(
     height: ((y2 - y1) / naturalHeight) * 100,
   }
 }
+
+/**
+ * Gộp lời khuyên của nhiều biển (nguy hiểm trước), bỏ ý trùng, tối đa maxParts ý.
+ * vd "Giảm tốc độ, nhường xe đi ngược chiều" + "Giảm tốc độ, không vượt" -> "Giảm tốc độ, nhường xe đi ngược chiều, không vượt"
+ */
+export function combineAdvice(signs: readonly Sign[], maxParts = 3): string {
+  const parts: string[] = []
+  const seen = new Set<string>()
+  for (const sign of sortByLevel(signs)) {
+    for (const raw of (sign.advice ?? '').split(',')) {
+      const part = raw.trim()
+      const key = part.toLocaleLowerCase('vi')
+      if (part && !seen.has(key)) { seen.add(key); parts.push(part) }
+    }
+  }
+  return parts.slice(0, maxParts)
+    .map((part, i) => i === 0 ? part.charAt(0).toLocaleUpperCase('vi') + part.slice(1) : part.charAt(0).toLocaleLowerCase('vi') + part.slice(1))
+    .join(', ')
+}
