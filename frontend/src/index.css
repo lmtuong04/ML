@@ -227,6 +227,7 @@ tr:last-child td { border-bottom: 0; }
 .alert-text { min-width: 0; overflow-wrap: anywhere; }
 .alert-title { font-size: 15px; font-weight: 700; }
 .alert-list { margin: 6px 0 0; padding: 0; list-style: none; font-size: 14px; line-height: 1.5; }
+.alert-advice { margin-top: 6px; font-size: 14px; line-height: 1.5; }
 .alert-desc { margin-top: 4px; font-size: 13px; line-height: 1.5; }
 .results-table { min-width: 0; }
 .results-table td { vertical-align: top; color: var(--ink); }
@@ -235,6 +236,7 @@ tr:last-child td { border-bottom: 0; }
 .sign-code { font-weight: 700; }
 .sign-name { font-size: 13px; margin-top: 2px; }
 .sign-warning { font-size: 12px; color: var(--muted); margin-top: 4px; }
+.sign-advice { font-size: 12px; margin-top: 4px; }
 .results-empty { margin: 0; }
 
 /* ===== Footer ===== */

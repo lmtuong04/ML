@@ -53,7 +53,7 @@ def crop_pad(img, xyxy, pad=CROP_PAD):
 
 def recognize(img):
     """Trả về danh sách biển: khung, mã QCVN, tên tiếng Việt, độ tin cậy."""
-    det = detector.predict(img, imgsz=DET_IMG_SIZE, conf=DET_CONF, verbose=False)[0]
+    det = detector.predict(img, imgsz=DET_IMG_SIZE, conf=DET_CONF, classes=[0], verbose=False)[0]
     boxes = det.boxes.xyxy.cpu().numpy().tolist()
     if not boxes:
         return []

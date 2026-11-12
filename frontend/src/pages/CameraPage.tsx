@@ -40,7 +40,7 @@ export default function CameraPage() {
           <p className="hint">Khung nằm trên ảnh vừa nhận diện, cập nhật tự động theo webcam.</p>
           {result ? <>
             <WarningBanner signs={result.prediction.signs} />
-            <DetectionOverlay key={result.capturedAt} file={result.file} signs={result.prediction.signs} />
+            <DetectionOverlay file={result.file} signs={result.prediction.signs} />
             <p className="hint">Độ trễ: {result.latencyMs} ms{processing ? ' · Đang nhận diện khung tiếp theo…' : ''}</p>
             <ResultsTable signs={result.prediction.signs} />
           </> : <p className="result-message">{active ? 'Đang chờ hình ảnh nhận diện mới…' : 'Bật camera để bắt đầu nhận diện.'}</p>}

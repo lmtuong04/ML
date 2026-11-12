@@ -12,6 +12,8 @@ interface Props {
 interface NaturalSize {
   width: number
   height: number
+  /** URL của ảnh đã đo được kích thước này */
+  url: string
 }
 
 /**
@@ -23,33 +25,35 @@ interface NaturalSize {
 export function DetectionOverlay({ file, signs }: Props) {
   const [url, setUrl] = useState<string | null>(null)
   const [size, setSize] = useState<NaturalSize | null>(null)
-  const [orientation, setOrientation] = useState<ExifOrientation | null>(null)
+  const [orientation, setOrientation] = useState<{ file: File, value: ExifOrientation } | null>(null)
 
   // Object URL riêng cho ảnh kết quả, giải phóng khi đổi ảnh / rời trang (an toàn với StrictMode).
+  // Đổi ảnh (camera gửi frame mới) thì giữ nguyên ảnh + kích thước khung cũ tới khi ảnh mới tải xong,
+  // để khung không co lại rồi bung ra mỗi frame.
   // Đồng thời đọc cờ xoay EXIF; chưa đọc xong thì chưa vẽ khung để không bị nháy khung sai chỗ.
   useEffect(() => {
     let alive = true
     const next = URL.createObjectURL(file)
     // oxlint-disable-next-line react/set-state-in-effect
     setUrl(next)
-    setSize(null)
-    setOrientation(null)
     void readFileOrientation(file).then((value) => {
-      if (alive) setOrientation(value)
+      if (alive) setOrientation({ file, value })
     })
     return () => {
       alive = false
       URL.revokeObjectURL(next)
-      setUrl(null)
     }
   }, [file])
 
   const onLoad = (e: SyntheticEvent<HTMLImageElement>) => {
     const { naturalWidth: width, naturalHeight: height } = e.currentTarget
-    setSize(width > 0 && height > 0 ? { width, height } : null)
+    const src = e.currentTarget.getAttribute('src') ?? ''
+    setSize(width > 0 && height > 0 ? { width, height, url: src } : null)
   }
 
   if (!url) return null
+  // Kích thước/hướng xoay còn của ảnh trước: vẫn dùng giữ khung, nhưng chưa vẽ bbox
+  const ready = size?.url === url && orientation?.file === file
 
   // Khung ảnh có đúng tỉ lệ ảnh gốc: ảnh lấp đầy khung (không letterbox) nên % của khung = % của ảnh.
   const stageStyle: CSSProperties | undefined = size
@@ -59,9 +63,9 @@ export function DetectionOverlay({ file, signs }: Props) {
       }
     : undefined
 
-  const boxes = size && orientation
+  const boxes = size && orientation && ready
     ? signs.flatMap((sign) => {
-        const bbox = orientBbox(sign.bbox, size.width, size.height, orientation)
+        const bbox = orientBbox(sign.bbox, size.width, size.height, orientation.value)
         const box = bboxToPercent(bbox, size.width, size.height)
         return box ? [{ sign, box }] : []
       })

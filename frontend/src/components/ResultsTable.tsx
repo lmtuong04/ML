@@ -33,6 +33,7 @@ export function ResultsTable({ signs }: Props) {
                   <div className="sign-code">{sign.code}</div>
                   <div className="sign-name">{sign.name}</div>
                   <div className="sign-warning">{sign.warning}</div>
+                  {sign.advice && <div className="sign-advice">Lời khuyên: {sign.advice}</div>}
                 </td>
                 <td>
                   <span className={`level level-${level}`}>{sign.level_name || LEVEL_INFO[level].name}</span>

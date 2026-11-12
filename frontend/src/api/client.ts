@@ -51,3 +51,16 @@ export function predict(file: File, signal?: AbortSignal): Promise<PredictRespon
   // KHÔNG tự đặt header Content-Type: trình duyệt sẽ tự thêm multipart boundary.
   return request<PredictResponse>('/predict', { method: 'POST', body, signal })
 }
+
+/** GET /tts: đọc câu tiếng Việt bằng giọng offline của server, trả về file WAV. */
+export async function getSpeech(text: string, signal?: AbortSignal): Promise<ArrayBuffer> {
+  let res: Response
+  try {
+    res = await fetch(`${API_BASE}/tts?text=${encodeURIComponent(text)}`, { signal })
+  } catch (err) {
+    if (err instanceof DOMException && err.name === 'AbortError') throw err
+    throw new ApiError(0, 'Không kết nối được backend. Hãy kiểm tra server đã chạy chưa.')
+  }
+  if (!res.ok) throw new ApiError(res.status, await readErrorMessage(res))
+  return res.arrayBuffer()
+}

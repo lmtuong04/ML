@@ -119,6 +119,26 @@ describe('T7: DetectionOverlay', () => {
     expect(pct(i423, 'height')).toBeCloseTo((97 / 2000) * 100, 4)
   })
 
+  it('camera đổi frame: giữ ảnh và khung cũ tới khi ảnh mới tải xong, không vẽ bbox lệch', async () => {
+    let n = 0
+    URL.createObjectURL = vi.fn(() => `blob:frame-${++n}`)
+    const { rerender } = render(<DetectionOverlay file={file} signs={DEMO_SIGNS} />)
+    loadImage(2000, 1331)
+    await waitBoxes(2)
+
+    const next = new File(['frame-2'], 'webcam.jpg', { type: 'image/jpeg' })
+    rerender(<DetectionOverlay file={next} signs={[sign(1, 'W.201a', 1, [0, 0, 100, 100])]} />)
+    expect((screen.getByRole('img') as HTMLImageElement).getAttribute('src')).toBe('blob:frame-2')
+    expect(stage().dataset.ready).toBe('true')
+    expect(stage().style.aspectRatio).toBe('2000 / 1331')
+    expect(boxes()).toHaveLength(0)
+    expect(URL.revokeObjectURL).toHaveBeenCalledWith('blob:frame-1')
+
+    loadImage(2000, 1331)
+    const [box] = await waitBoxes(1)
+    expect(box.textContent).toBe('#1 W.201a')
+  })
+
   it('giải phóng object URL khi rời trang', () => {
     const { unmount } = render(<DetectionOverlay file={file} signs={DEMO_SIGNS} />)
     unmount()

@@ -1,5 +1,5 @@
 import type { Sign } from '../api/types'
-import { highestLevel, LEVEL_INFO, sortByLevel, toLevel } from '../utils/detection'
+import { combineAdvice, highestLevel, LEVEL_INFO, sortByLevel, toLevel } from '../utils/detection'
 import { WarningIcon } from './icons'
 
 interface Props {
@@ -26,6 +26,7 @@ export function WarningBanner({ signs }: Props) {
 
   const { name } = LEVEL_INFO[top]
   const worst = sortByLevel(signs).filter((s) => toLevel(s.level) === top)
+  const advice = combineAdvice(signs)
   const counts = ([2, 1, 0] as const)
     .map((level) => ({ level, n: signs.filter((s) => toLevel(s.level) === level).length }))
     .filter(({ n }) => n > 0)
@@ -46,6 +47,7 @@ export function WarningBanner({ signs }: Props) {
             </li>
           ))}
         </ul>
+        {advice && <div className="alert-advice"><strong>Lời khuyên:</strong> {advice}</div>}
         <div className="alert-desc">
           {signs.length} biển báo · {counts}
         </div>

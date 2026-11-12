@@ -19,6 +19,7 @@ import numpy as np
 from PIL import Image
 from ultralytics import YOLO
 
+from sign_advice_vn import get_advice
 from sign_info_vn import SIGN_INFO_VN, LEVEL_NAMES
 
 
@@ -35,6 +36,7 @@ class SignDetection:
     det_confidence: float
     bbox: list
     top5: list = field(default_factory=list)
+    advice: str = ""  # lời khuyên cho người lái, "" với biển chỉ mang tính thông tin
 
 
 @dataclass
@@ -117,7 +119,7 @@ class TrafficSignPipeline:
             raise ValueError(f"Unsupported image type: {type(image)}")
 
         # Bước 1: Detect
-        det_results = self.detector(img_for_det, conf=self.det_conf, verbose=False)
+        det_results = self.detector(img_for_det, conf=self.det_conf, classes=[0], verbose=False)
 
         signs = []
         sign_id = 0
@@ -166,6 +168,7 @@ class TrafficSignPipeline:
                         det_confidence=round(det_conf, 4),
                         bbox=[x1, y1, x2, y2],
                         top5=top5,
+                        advice=get_advice(code),
                     ))
 
         highest_level = max((s.level for s in signs), default=0)

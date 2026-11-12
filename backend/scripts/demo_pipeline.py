@@ -91,7 +91,7 @@ for img_path in sorted(image_files):
         font_small = font
 
     # Bước 1: Detect biển báo
-    det_results = detector(img_path, conf=CONF_THRESHOLD)
+    det_results = detector(img_path, conf=CONF_THRESHOLD, classes=[0])
 
     img_result = {
         'filename': filename,

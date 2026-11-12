@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Sign } from '../api/types'
-import { bboxToPercent, formatPercent, highestLevel, sortByLevel, toLevel, type PercentBox } from './detection'
+import { bboxToPercent, combineAdvice, formatPercent, highestLevel, sortByLevel, toLevel, type PercentBox } from './detection'
 
 const expectBox = (actual: PercentBox | null, expected: PercentBox) => {
   expect(actual).not.toBeNull()
@@ -72,5 +72,19 @@ describe('mức cảnh báo', () => {
   it('formatPercent giống định dạng T6', () => {
     expect(formatPercent(0.9984)).toBe('99.8%')
     expect(formatPercent(1)).toBe('100.0%')
+  })
+})
+
+describe('combineAdvice', () => {
+  const advised = (sign_id: number, level: number, advice: string): Sign => ({ ...sign(sign_id, level), advice })
+  it('danger first, drops repeated parts, at most three parts', () => {
+    expect(combineAdvice([
+      advised(1, 1, 'Giảm tốc độ, nhường xe đi ngược chiều'),
+      advised(2, 2, 'Không vượt'),
+      advised(3, 1, 'Giảm tốc độ, không vượt, chú ý trẻ em'),
+    ])).toBe('Không vượt, giảm tốc độ, nhường xe đi ngược chiều')
+  })
+  it('empty when no sign has advice', () => {
+    expect(combineAdvice([sign(1, 0), advised(2, 0, '')])).toBe('')
   })
 })

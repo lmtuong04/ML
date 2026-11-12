@@ -10,4 +10,4 @@ ultralytics   # YOLO detector + classifier
 fastapi       # Backend API
 uvicorn       # ASGI server
 python-multipart  # Upload file
-pyttsx3       # tùy chọn: đọc cảnh báo bằng giọng nói
+piper-tts     # giọng đọc cảnh báo tiếng Việt offline (endpoint /tts)
