@@ -1,4 +1,4 @@
-import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { HealthContext, type BackendStatus, type HealthState } from '../health/context'
 import { PREDICT_TIMEOUT_MS } from '../hooks/usePrediction'
@@ -68,8 +68,10 @@ describe('T6: gọi nhận diện và trạng thái', () => {
       confidence: .98, level: 2, level_name: 'Nguy hiểm',
     }] })))
     expect(state()).toBe('success')
-    expect(screen.getByText('P.131a — Cấm đỗ xe')).toBeTruthy()
-    expect(screen.getByText('Độ tin cậy: 98.0%')).toBeTruthy()
+    const table = within(screen.getByRole('table'))
+    expect(table.getByText('P.131a')).toBeTruthy()
+    expect(table.getByText('Cấm đỗ xe')).toBeTruthy()
+    expect(table.getByText('98.0%')).toBeTruthy()
   })
 
   it('không có biển báo vẫn là success; đổi/bỏ ảnh reset về idle', async () => {
