@@ -238,6 +238,13 @@ tr:last-child td { border-bottom: 0; }
 .results-empty { margin: 0; }
 
 /* ===== Footer ===== */
+.camera-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.camera-status { margin: 14px 0 8px; }
+.camera-preview video { display: block; width: 100%; max-height: 420px; background: #101318; border-radius: 12px; object-fit: contain; }
+.camera-preview .hint { margin-top: 12px; }
+.camera-controls button:disabled { opacity: .55; cursor: not-allowed; }
+
+/* ===== Footer ===== */
 .site-footer { border-top: 1px solid var(--line); background: var(--surface); }
 .footer-in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding-top: 14px; padding-bottom: 14px; font-size: 12px; color: var(--muted); }
 

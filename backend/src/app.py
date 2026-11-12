@@ -10,6 +10,7 @@ API docs: http://localhost:8000/docs
 import io
 import os
 import time
+import threading
 from dataclasses import asdict
 
 import cv2
@@ -18,6 +19,7 @@ from fastapi import FastAPI, File, UploadFile, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
 from PIL import Image, ImageDraw, ImageFont
+from starlette.concurrency import run_in_threadpool
 
 from models import TrafficSignPipeline
 from sign_info_vn import LEVEL_COLORS
@@ -45,6 +47,19 @@ app.add_middleware(
 
 # === Load pipeline khi khởi động ===
 pipeline: TrafficSignPipeline = None
+_inference_lock = threading.Lock()
+
+
+def run_prediction(img):
+    """Keep shared YOLO models serial, reject overload instead of queuing stale frames."""
+    if pipeline is None:
+        raise HTTPException(503, "Model chưa sẵn sàng")
+    if not _inference_lock.acquire(blocking=False):
+        raise HTTPException(503, "Model đang bận. Vui lòng thử lại.")
+    try:
+        return pipeline.predict(img)
+    finally:
+        _inference_lock.release()
 
 
 @app.on_event("startup")
@@ -121,7 +136,7 @@ async def predict(file: UploadFile = File(...)):
     img = Image.open(io.BytesIO(contents)).convert("RGB")
 
     t0 = time.time()
-    result = pipeline.predict(img)
+    result = await run_in_threadpool(run_prediction, img)
     elapsed = time.time() - t0
 
     return {
@@ -144,7 +159,7 @@ async def predict_image(file: UploadFile = File(...)):
     contents = await file.read()
     img = Image.open(io.BytesIO(contents)).convert("RGB")
 
-    result = pipeline.predict(img)
+    result = await run_in_threadpool(run_prediction, img)
 
     # Vẽ kết quả lên ảnh
     draw = ImageDraw.Draw(img)
