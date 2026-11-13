@@ -56,7 +56,7 @@ export function usePrediction() {
     setState({ status: 'loading' })
 
     try {
-      const result = await predict(file, controller.signal)
+      const result = await predict(file, controller.signal, { augment: true })
       if (active.current !== request) return
       setState({ status: 'success', result })
     } catch (error) {

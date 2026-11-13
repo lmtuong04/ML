@@ -18,7 +18,7 @@ from PIL import Image
 
 class InferenceConcurrencyTests(unittest.IsolatedAsyncioTestCase):
     def test_rejects_busy_model_and_recovers_after_error(self):
-        with patch.object(api, 'pipeline', SimpleNamespace(predict=lambda _: (_ for _ in ()).throw(ValueError('bad')))):
+        with patch.object(api, 'pipeline', SimpleNamespace(predict=lambda _, **kw: (_ for _ in ()).throw(ValueError('bad')))):
             api._inference_lock.acquire()
             try:
                 with self.assertRaises(HTTPException) as caught:
@@ -41,7 +41,10 @@ class InferenceConcurrencyTests(unittest.IsolatedAsyncioTestCase):
         finished = threading.Event()
         result = SimpleNamespace(total_signs=0, has_warning=False, highest_level=0, highest_level_name='Thông tin', signs=[])
 
-        def slow_predict(_):
+        calls = []
+
+        def slow_predict(_, augment=False):
+            calls.append(augment)
             entered.set()
             time.sleep(0.3)
             finished.set()
@@ -61,6 +64,7 @@ class InferenceConcurrencyTests(unittest.IsolatedAsyncioTestCase):
             self.assertFalse(finished.is_set(), 'Inference blocked the event loop')
             self.assertTrue(api.health()['model_loaded'])
             self.assertEqual((await task)['total_signs'], 0)
+            self.assertEqual(calls, [False])  # webcam/mặc định: không bật TTA
 
 
 if __name__ == '__main__':

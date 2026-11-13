@@ -44,12 +44,21 @@ export function getHealth(signal?: AbortSignal): Promise<HealthResponse> {
   return request<HealthResponse>('/health', { signal })
 }
 
-/** POST /predict: gửi 1 ảnh, nhận danh sách biển báo. */
-export function predict(file: File, signal?: AbortSignal): Promise<PredictResponse> {
+/**
+ * POST /predict: gửi 1 ảnh, nhận danh sách biển báo.
+ * augment = true bật TTA ở backend: bắt được biển khó hơn nhưng chậm hơn ~2-3 lần,
+ * nên chỉ dùng cho ảnh tải lên, không dùng cho webcam.
+ */
+export function predict(
+  file: File,
+  signal?: AbortSignal,
+  options: { augment?: boolean } = {},
+): Promise<PredictResponse> {
   const body = new FormData()
   body.append('file', file) // tên field phải là "file" để khớp tham số của backend
   // KHÔNG tự đặt header Content-Type: trình duyệt sẽ tự thêm multipart boundary.
-  return request<PredictResponse>('/predict', { method: 'POST', body, signal })
+  const path = options.augment ? '/predict?augment=true' : '/predict'
+  return request<PredictResponse>(path, { method: 'POST', body, signal })
 }
 
 /** GET /tts: đọc câu tiếng Việt bằng giọng offline của server, trả về file WAV. */
