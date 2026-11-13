@@ -56,6 +56,14 @@ describe('predict()', () => {
     expect(init.headers).toBeUndefined() // để trình duyệt tự đặt Content-Type + boundary
   })
 
+  it('augment: thêm ?augment=true vào URL', async () => {
+    const fetchMock = mockFetch(async () => json(sample))
+
+    await predict(image(), undefined, { augment: true })
+
+    expect(fetchMock.mock.calls[0][0]).toBe('/api/predict?augment=true')
+  })
+
   it('lỗi 400: ném ApiError mang status và thông báo từ backend', async () => {
     mockFetch(async () => json({ detail: 'File phải là ảnh (jpg, png, ...)' }, 400))
 

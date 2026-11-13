@@ -14,6 +14,7 @@ import threading
 import wave
 from dataclasses import asdict
 from functools import lru_cache
+from typing import Annotated
 
 import cv2
 import numpy as np
@@ -56,14 +57,14 @@ _inference_lock = threading.Lock()
 tts_voice = None  # None nếu chưa cài piper-tts hoặc thiếu model giọng
 
 
-def run_prediction(img):
+def run_prediction(img, augment: bool = False):
     """Keep shared YOLO models serial, reject overload instead of queuing stale frames."""
     if pipeline is None:
         raise HTTPException(503, "Model chưa sẵn sàng")
     if not _inference_lock.acquire(blocking=False):
         raise HTTPException(503, "Model đang bận. Vui lòng thử lại.")
     try:
-        return pipeline.predict(img)
+        return pipeline.predict(img, augment=augment)
     finally:
         _inference_lock.release()
 
@@ -155,7 +156,10 @@ def tts(text: str = Query(..., min_length=1, max_length=300)):
 
 
 @app.post("/predict")
-async def predict(file: UploadFile = File(...)):
+async def predict(
+    file: UploadFile = File(...),
+    augment: Annotated[bool, Query(description="Bật TTA: chính xác hơn nhưng chậm hơn (dùng cho ảnh tĩnh)")] = False,
+):
     """Upload ảnh → trả JSON kết quả nhận diện biển báo.
 
     Response gồm:
@@ -171,7 +175,7 @@ async def predict(file: UploadFile = File(...)):
     img = Image.open(io.BytesIO(contents)).convert("RGB")
 
     t0 = time.time()
-    result = await run_in_threadpool(run_prediction, img)
+    result = await run_in_threadpool(run_prediction, img, augment)
     elapsed = time.time() - t0
 
     return {
@@ -186,7 +190,10 @@ async def predict(file: UploadFile = File(...)):
 
 
 @app.post("/predict/image")
-async def predict_image(file: UploadFile = File(...)):
+async def predict_image(
+    file: UploadFile = File(...),
+    augment: Annotated[bool, Query(description="Bật TTA (mặc định bật vì đây là ảnh tĩnh)")] = True,
+):
     """Upload ảnh → trả ảnh JPEG có vẽ bounding box + label biển báo."""
     if not file.content_type.startswith("image/"):
         raise HTTPException(400, "File phải là ảnh (jpg, png, ...)")
@@ -194,7 +201,7 @@ async def predict_image(file: UploadFile = File(...)):
     contents = await file.read()
     img = Image.open(io.BytesIO(contents)).convert("RGB")
 
-    result = await run_in_threadpool(run_prediction, img)
+    result = await run_in_threadpool(run_prediction, img, augment)
 
     # Vẽ kết quả lên ảnh
     draw = ImageDraw.Draw(img)

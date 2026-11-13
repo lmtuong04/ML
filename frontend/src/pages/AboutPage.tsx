@@ -11,8 +11,8 @@ const STEPS = [
 // Khớp WarningLevel trong api/types.ts (0 = Thông tin, 1 = Chú ý, 2 = Nguy hiểm)
 const LEVELS = [
   { level: 0, name: 'Thông tin', group: 'Phần lớn biển chỉ dẫn (I), biển phụ (S, DP). VD: I.407a Đường một chiều', action: 'Tham khảo, không cần thay đổi cách lái' },
-  { level: 1, name: 'Chú ý', group: 'Phần lớn biển báo nguy hiểm (W), nhiều biển hiệu lệnh (R). VD: I.423 Người đi bộ sang ngang', action: 'Quan sát, chuẩn bị giảm tốc / nhường đường' },
-  { level: 2, name: 'Nguy hiểm', group: 'Nhiều biển cấm (P) và một số biển W nguy hiểm cao. VD: P.131a Cấm đỗ xe', action: 'Tuân thủ ngay, không được vi phạm' },
+  { level: 1, name: 'Chú ý', group: 'Phần lớn biển báo nguy hiểm (W), nhiều biển hiệu lệnh (R). VD: I.423 Người đi bộ sang ngang, P.131a Cấm đỗ xe', action: 'Quan sát, chuẩn bị giảm tốc / nhường đường' },
+  { level: 2, name: 'Nguy hiểm', group: 'Nhiều biển cấm (P) và một số biển W nguy hiểm cao. VD: P.102 Cấm đi ngược chiều', action: 'Tuân thủ ngay, không được vi phạm' },
 ]
 
 export default function AboutPage() {

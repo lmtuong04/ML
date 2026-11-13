@@ -3,3 +3,5 @@ backend/ketqua/
 *.db
 __pycache__/
 .venv/
+
+doccument/

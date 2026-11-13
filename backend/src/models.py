@@ -59,6 +59,7 @@ class TrafficSignPipeline:
         class_names_path: str,
         vn_names_csv: str = None,
         det_conf: float = 0.25,
+        det_imgsz: int = 960,  # bằng imgsz lúc train detector
         cls_conf: float = 0.10,
     ):
         # Load models
@@ -82,6 +83,7 @@ class TrafficSignPipeline:
             print(f"Loaded {len(self.vn_names)} Vietnamese names from CSV")
 
         self.det_conf = det_conf
+        self.det_imgsz = det_imgsz
         self.cls_conf = cls_conf
         print("Pipeline ready!")
 
@@ -96,11 +98,13 @@ class TrafficSignPipeline:
         level_name = LEVEL_NAMES.get(level, "Không xác định")
         return name, warning, level, level_name
 
-    def predict(self, image) -> PredictionResult:
+    def predict(self, image, augment: bool = False) -> PredictionResult:
         """Nhận diện biển báo trong ảnh.
 
         Args:
             image: đường dẫn ảnh, numpy array (BGR), hoặc PIL Image
+            augment: bật TTA (lật + đa tỉ lệ) cho bước dò — bắt được biển khó hơn
+                nhưng chậm ~2-3 lần, nên chỉ dùng cho ảnh tĩnh, không dùng cho webcam.
 
         Returns:
             PredictionResult với danh sách biển báo
@@ -119,7 +123,18 @@ class TrafficSignPipeline:
             raise ValueError(f"Unsupported image type: {type(image)}")
 
         # Bước 1: Detect
-        det_results = self.detector(img_for_det, conf=self.det_conf, classes=[0], verbose=False)
+        # Detector có 2 lớp (bien_bao, bien_phu) và cả hai đều đưa qua classifier
+        # (classifier có các mã S.5xx của biển phụ). Lớp detector thường lẫn giữa hai
+        # loại với biển tròn đỏ như P.102, nên dùng NMS không phân lớp để mỗi biển
+        # chỉ còn một box với điểm cao nhất.
+        det_results = self.detector(
+            img_for_det,
+            imgsz=self.det_imgsz,
+            conf=self.det_conf,
+            agnostic_nms=True,
+            augment=augment,
+            verbose=False,
+        )
 
         signs = []
         sign_id = 0
