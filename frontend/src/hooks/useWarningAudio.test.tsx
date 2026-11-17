@@ -32,7 +32,7 @@ describe('warning audio', () => {
   it('without a Vietnamese browser voice: plays the tone, then the server voice from GET /tts', async () => {
     const { result } = renderHook(useWarningAudio)
     await act(async () => { await result.current.unlock() })
-    expect(result.current.notice).toContain('giọng của server')
+    expect(result.current.notice).toContain('giọng đọc của hệ thống')
     await act(async () => { result.current.announce([sign]); result.current.announce([sign]) })
     expect(oscillator.start).toHaveBeenCalledTimes(1)
     expect(oscillator.frequency.value).toBe(880)
@@ -46,7 +46,7 @@ describe('warning audio', () => {
     await act(async () => { await result.current.test() })
     expect(oscillator.start).toHaveBeenCalledTimes(1)
     expect(source.start).not.toHaveBeenCalled()
-    expect(result.current.notice).toContain('Không lấy được giọng đọc từ server')
+    expect(result.current.notice).toContain('Hiện chưa có giọng đọc tiếng Việt')
   })
   it('a new sign during speech waits in the queue and is read right after', async () => {
     const other: Sign = { ...sign, code: 'P.123a', sign_id: 2, name: 'Cấm rẽ trái', advice: 'Không rẽ trái', bbox: [100, 2, 130, 30] }

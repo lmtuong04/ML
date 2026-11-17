@@ -3,7 +3,21 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Nhận diện biển báo giao thông</title>
+    <meta name="color-scheme" content="light dark" />
+    <title>Nhận diện biển báo · Biển báo giao thông Việt Nam</title>
+    <meta name="description" content="Nhận diện biển báo giao thông Việt Nam từ ảnh hoặc camera: cho biết tên biển, ý nghĩa và mức cảnh báo. Kết quả chỉ mang tính tham khảo." />
+    <!-- T11: áp dụng sáng/tối trước khi vẽ trang để không nháy sai giao diện (khớp src/theme/theme.ts) -->
+    <script id="theme-init">
+      (function () {
+        var theme = null
+        try { theme = window.localStorage.getItem('theme') } catch (e) {}
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        }
+        document.documentElement.setAttribute('data-theme', theme)
+        document.documentElement.style.colorScheme = theme
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>

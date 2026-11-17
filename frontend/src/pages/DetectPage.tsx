@@ -7,10 +7,10 @@ import { useRecordHistory } from '../history/useHistory'
 import { usePrediction } from '../hooks/usePrediction'
 
 const SERVER_HINT = {
-  checking: 'Đang kết nối tới server…',
+  checking: 'Đang kết nối tới hệ thống…',
   online: '',
-  loading: 'Server đang nạp model, chưa thể nhận diện. Bạn vẫn có thể chọn ảnh trước.',
-  offline: 'Mất kết nối server: chưa thể gửi ảnh đi nhận diện. Bạn vẫn có thể chọn và xem trước ảnh.',
+  loading: 'Hệ thống đang khởi động, chưa thể nhận diện. Bạn vẫn có thể chọn ảnh trước.',
+  offline: 'Chưa kết nối được máy chủ nên chưa thể nhận diện. Bạn vẫn có thể chọn và xem trước ảnh.',
 } as const
 
 export default function DetectPage() {

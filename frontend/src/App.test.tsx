@@ -16,7 +16,7 @@ const renderApp = (path = '/') =>
     </MemoryRouter>,
   )
 
-const pill = () => screen.getByRole('button', { name: /Trạng thái server/ })
+const pill = () => screen.getByRole('button', { name: /Trạng thái hệ thống/ })
 
 // jsdom không hỗ trợ cuộn trang (Layout cuộn lên đầu khi đổi trang)
 beforeEach(() => {
@@ -52,51 +52,51 @@ describe('Layout & điều hướng (T4)', () => {
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Nhận diện biển báo từ ảnh')
   })
 
-  it('backend hoạt động -> header báo "Server hoạt động", không có banner', async () => {
+  it('backend hoạt động -> header báo "Hệ thống sẵn sàng", không có banner', async () => {
     const fetchMock = vi.fn<typeof fetch>(async () => json(healthy))
     vi.stubGlobal('fetch', fetchMock)
     renderApp()
 
-    expect(await within(pill()).findByText('Server hoạt động')).toBeTruthy()
+    expect(await within(pill()).findByText('Hệ thống sẵn sàng')).toBeTruthy()
     expect(screen.queryByRole('alert')).toBeNull()
     expect(fetchMock.mock.calls[0][0]).toBe('/api/health')
   })
 
-  it('model chưa nạp xong -> header báo "Đang nạp model"', async () => {
+  it('model chưa nạp xong -> header báo "Đang khởi động"', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => json({ ...healthy, model_loaded: false })))
     renderApp()
-    expect(await within(pill()).findByText('Đang nạp model')).toBeTruthy()
+    expect(await within(pill()).findByText('Đang khởi động')).toBeTruthy()
   })
 
-  it('tắt backend (lỗi mạng) -> header báo "Mất kết nối" + banner', async () => {
+  it('tắt backend (lỗi mạng) -> header báo "Không kết nối được máy chủ" + banner', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => {
       throw new TypeError('Failed to fetch')
     }))
     renderApp()
 
-    expect(await within(pill()).findByText('Mất kết nối')).toBeTruthy()
-    expect(screen.getByRole('alert').textContent).toContain('Không kết nối được tới server')
+    expect(await within(pill()).findByText('Không kết nối được máy chủ')).toBeTruthy()
+    expect(screen.getByRole('alert').textContent).toContain('Không kết nối được máy chủ')
   })
 
-  it('tắt backend khi chạy qua proxy Vite (HTTP 500) -> vẫn báo "Mất kết nối"', async () => {
+  it('tắt backend khi chạy qua proxy Vite (HTTP 500) -> vẫn báo "Không kết nối được máy chủ"', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => new Response('', { status: 500 })))
     renderApp()
-    expect(await within(pill()).findByText('Mất kết nối')).toBeTruthy()
+    expect(await within(pill()).findByText('Không kết nối được máy chủ')).toBeTruthy()
   })
 
-  it('bấm "Thử lại" khi backend đã bật lại -> trở về "Server hoạt động"', async () => {
+  it('bấm "Thử lại" khi backend đã bật lại -> trở về "Hệ thống sẵn sàng"', async () => {
     const fetchMock = vi.fn<typeof fetch>(async () => {
       throw new TypeError('Failed to fetch')
     })
     vi.stubGlobal('fetch', fetchMock)
     const user = userEvent.setup()
     renderApp()
-    await within(pill()).findByText('Mất kết nối')
+    await within(pill()).findByText('Không kết nối được máy chủ')
 
     fetchMock.mockImplementation(async () => json(healthy))
     await user.click(screen.getByRole('button', { name: 'Thử lại' }))
 
-    expect(await within(pill()).findByText('Server hoạt động')).toBeTruthy()
+    expect(await within(pill()).findByText('Hệ thống sẵn sàng')).toBeTruthy()
     expect(screen.queryByRole('alert')).toBeNull()
   })
 })

@@ -1,6 +1,7 @@
 import { Link, NavLink } from 'react-router'
 import { CameraIcon, HistoryIcon, ImageIcon, InfoIcon, WarningIcon } from './icons'
 import { StatusPill } from './StatusPill'
+import { ThemeToggle } from './ThemeToggle'
 
 const NAV_ITEMS = [
   { to: '/', label: 'Nhận diện ảnh', Icon: ImageIcon },
@@ -18,8 +19,8 @@ export function Header() {
             <WarningIcon size={22} />
           </span>
           <span>
-            <span className="brand-name">Nhận diện Biển báo</span>
-            <span className="brand-sub">Biển báo giao thông Việt Nam · YOLO</span>
+            <span className="brand-name">Nhận diện biển báo</span>
+            <span className="brand-sub">Biển báo giao thông Việt Nam</span>
           </span>
         </Link>
 
@@ -33,7 +34,10 @@ export function Header() {
           ))}
         </nav>
 
-        <StatusPill />
+        <div className="header-tools">
+          <ThemeToggle />
+          <StatusPill />
+        </div>
       </div>
     </header>
   )

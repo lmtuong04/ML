@@ -16,7 +16,7 @@ export type HistoryState =
   /** Lỗi tạm thời (bị tab khác chặn, quá thời gian, lỗi đọc): có thể thử lại */
   | { status: 'error'; items: HistoryRecord[]; message: string }
 
-export const UNSUPPORTED = 'Trình duyệt không hỗ trợ hoặc đang chặn lưu trữ (IndexedDB), nên không thể lưu lịch sử.'
+export const UNSUPPORTED = 'Trình duyệt không hỗ trợ hoặc đang chặn lưu trữ dữ liệu, nên không thể lưu lịch sử.'
 
 export function loadErrorMessage(error: unknown): string {
   if (error instanceof StorageBlockedError) return error.message

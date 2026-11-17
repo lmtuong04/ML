@@ -17,7 +17,7 @@ function voiceNotice(): string {
   const voice = vietnameseVoice()
   return voice
     ? `Đọc cảnh báo tiếng Việt (${voice.name}) và phát tiếng báo.`
-    : 'Trình duyệt không có giọng tiếng Việt: đọc cảnh báo bằng giọng của server và phát tiếng báo.'
+    : 'Trình duyệt không có sẵn giọng tiếng Việt: dùng giọng đọc của hệ thống và phát tiếng báo.'
 }
 
 interface ServerSpeech {
@@ -87,7 +87,7 @@ export function useWarningAudio() {
       done()
       if (error instanceof DOMException && error.name === 'AbortError') return
       if (mounted.current && token === revision.current) {
-        setNotice('Không lấy được giọng đọc từ server (cần piper-tts và model giọng); vẫn phát tiếng báo.')
+        setNotice('Hiện chưa có giọng đọc tiếng Việt; vẫn phát tiếng báo.')
       }
     }
   }, [stopServerSpeech])

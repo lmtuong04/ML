@@ -19,5 +19,7 @@ export default defineConfig({
   },
   test: {
     environment: 'jsdom',
+    // T11: test tương phản đọc nội dung thật của index.css (?raw); các file CSS khác vẫn bỏ qua như cũ
+    css: { include: [/index\.css/] },
   },
 })
