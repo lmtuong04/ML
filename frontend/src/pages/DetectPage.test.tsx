@@ -108,7 +108,7 @@ describe('T6: gọi nhận diện và trạng thái', () => {
     render(page())
     pick()
     submit()
-    expect((await screen.findByRole('alert')).textContent).toContain('Không kết nối được backend')
+    expect((await screen.findByRole('alert')).textContent).toContain('Không kết nối được máy chủ')
     expect(state()).toBe('error')
   })
 

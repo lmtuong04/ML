@@ -83,7 +83,7 @@ describe('predict()', () => {
   it('lỗi 500 không phải JSON: dùng thông báo mặc định', async () => {
     mockFetch(async () => new Response('Internal Server Error', { status: 500 }))
 
-    await expect(predict(image())).rejects.toMatchObject({ status: 500, message: 'Lỗi máy chủ (HTTP 500)' })
+    await expect(predict(image())).rejects.toMatchObject({ status: 500, message: 'Máy chủ đang gặp sự cố (mã lỗi 500). Vui lòng thử lại sau.' })
   })
 
   it('mất kết nối: ném ApiError status 0', async () => {

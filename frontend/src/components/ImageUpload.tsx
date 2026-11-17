@@ -78,6 +78,7 @@ export function ImageUpload({ file, onFileChange }: Props) {
         type="file"
         accept={ACCEPT_ATTR}
         className="visually-hidden"
+        tabIndex={-1} // T11: ô ẩn, mở bằng nút "Chọn ảnh" nên không để làm điểm dừng Tab vô hình
         aria-label="Chọn ảnh biển báo"
         data-testid="file-input"
         onChange={onInputChange}

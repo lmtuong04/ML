@@ -3,16 +3,16 @@ import { RetryIcon, WarningIcon } from './icons'
 
 const BANNERS = {
   loading: {
-    title: 'Server đã chạy, đang nạp model YOLO',
-    text: 'Lần khởi động đầu có thể mất một lúc. App sẽ tự sẵn sàng, không cần tải lại trang.',
+    title: 'Hệ thống đang khởi động',
+    text: 'Việc này có thể mất một lúc. Trang sẽ tự sẵn sàng, bạn không cần tải lại.',
   },
   offline: {
-    title: 'Không kết nối được tới server',
-    text: 'Kiểm tra backend đã bật chưa. App sẽ tự kết nối lại khi server phản hồi.',
+    title: 'Không kết nối được máy chủ',
+    text: 'Vui lòng kiểm tra kết nối mạng hoặc thử lại sau. Trang sẽ tự kết nối lại khi máy chủ phản hồi.',
   },
 } as const
 
-/** Dải thông báo dưới Header, chỉ hiện khi backend chưa sẵn sàng */
+/** Dải thông báo dưới Header, chỉ hiện khi máy chủ chưa sẵn sàng */
 export function StatusBanner() {
   const { status, retry } = useHealth()
   if (status !== 'loading' && status !== 'offline') return null

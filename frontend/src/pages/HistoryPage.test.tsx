@@ -125,7 +125,8 @@ describe('T10: trang Lịch sử', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Xoá hết' }))
     expect(await screen.findByText(/Chưa có lịch sử/)).toBeTruthy()
     expect(store.values).toEqual([])
-    expect(within(detail()).getByText('Chọn một mục để xem lại kết quả.')).toBeTruthy()
+    // Chỉ còn một khung trạng thái trống, không còn khung "Kết quả đã lưu"
+    expect(screen.queryByRole('heading', { name: 'Kết quả đã lưu' })).toBeNull()
   })
 
   it('dữ liệu lưu bị hỏng: chỉ hiện mục hợp lệ, trang không sập', async () => {

@@ -24,7 +24,7 @@ async function readErrorMessage(res: Response): Promise<string> {
   } catch {
     // body không phải JSON -> dùng thông báo mặc định bên dưới
   }
-  return `Lỗi máy chủ (HTTP ${res.status})`
+  return `Máy chủ đang gặp sự cố (mã lỗi ${res.status}). Vui lòng thử lại sau.`
 }
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
@@ -33,7 +33,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
     res = await fetch(`${API_BASE}${path}`, init)
   } catch (err) {
     if (err instanceof DOMException && err.name === 'AbortError') throw err // người dùng huỷ, không phải lỗi
-    throw new ApiError(0, 'Không kết nối được backend. Hãy kiểm tra server đã chạy chưa.')
+    throw new ApiError(0, 'Không kết nối được máy chủ. Vui lòng kiểm tra kết nối mạng rồi thử lại.')
   }
   if (!res.ok) throw new ApiError(res.status, await readErrorMessage(res))
   return (await res.json()) as T
@@ -68,7 +68,7 @@ export async function getSpeech(text: string, signal?: AbortSignal): Promise<Arr
     res = await fetch(`${API_BASE}/tts?text=${encodeURIComponent(text)}`, { signal })
   } catch (err) {
     if (err instanceof DOMException && err.name === 'AbortError') throw err
-    throw new ApiError(0, 'Không kết nối được backend. Hãy kiểm tra server đã chạy chưa.')
+    throw new ApiError(0, 'Không kết nối được máy chủ. Vui lòng kiểm tra kết nối mạng rồi thử lại.')
   }
   if (!res.ok) throw new ApiError(res.status, await readErrorMessage(res))
   return res.arrayBuffer()

@@ -19,8 +19,8 @@ export interface CameraResult {
 function cameraError(error: unknown): string {
   if (error instanceof DOMException) {
     if (error.name === 'NotAllowedError') return 'Chưa được phép dùng camera. Hãy cấp quyền camera trong trình duyệt rồi thử lại.'
-    if (error.name === 'NotFoundError') return 'Không tìm thấy webcam. Hãy kết nối camera rồi thử lại.'
-    if (error.name === 'NotReadableError') return 'Không mở được webcam. Camera có thể đang được ứng dụng khác sử dụng.'
+    if (error.name === 'NotFoundError') return 'Không tìm thấy camera. Hãy kết nối camera rồi thử lại.'
+    if (error.name === 'NotReadableError') return 'Không mở được camera. Camera có thể đang được ứng dụng khác sử dụng.'
   }
   return error instanceof Error ? error.message : 'Không thể mở camera. Hãy thử lại.'
 }
@@ -83,7 +83,7 @@ export function useCameraPrediction(onSigns: (signs: readonly Sign[]) => void, o
     setResult(null)
     setMessage('Đang xin quyền và mở camera…')
     if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia) {
-      fail('Camera cần trình duyệt hỗ trợ và địa chỉ HTTPS hoặc localhost.')
+      fail('Trình duyệt này chưa cho phép dùng camera. Hãy mở trang bằng địa chỉ bảo mật (HTTPS) trên trình duyệt mới.')
       return
     }
     try {
@@ -102,7 +102,7 @@ export function useCameraPrediction(onSigns: (signs: readonly Sign[]) => void, o
       await video.play()
       if (token !== generation.current) return
       setStatus('running')
-      setMessage('Camera đang chạy. Giữ biển rõ nét trong khung để nhận diện và nghe cảnh báo.')
+      setMessage('Camera đang chạy. Giữ biển rõ nét, đủ sáng trong khung hình.')
       const canvas = document.createElement('canvas')
       const context = canvas.getContext('2d')
       if (!context) throw new Error('Trình duyệt không hỗ trợ chụp hình từ camera.')
@@ -118,7 +118,7 @@ export function useCameraPrediction(onSigns: (signs: readonly Sign[]) => void, o
         const capturedAt = performance.now()
         setProcessing(true)
         timeout.current = setTimeout(() => {
-          if (token === generation.current) fail('Nhận diện quá thời gian chờ. Camera đã dừng; kiểm tra server rồi bật lại.')
+          if (token === generation.current) fail('Nhận diện quá lâu nên camera đã dừng. Vui lòng thử bật lại sau.')
         }, CAMERA_REQUEST_TIMEOUT_MS)
         try {
           const scale = Math.min(1, 960 / Math.max(video.videoWidth, video.videoHeight))
