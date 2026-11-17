@@ -1,10 +1,11 @@
 import { Link, NavLink } from 'react-router'
-import { CameraIcon, ImageIcon, InfoIcon, WarningIcon } from './icons'
+import { CameraIcon, HistoryIcon, ImageIcon, InfoIcon, WarningIcon } from './icons'
 import { StatusPill } from './StatusPill'
 
 const NAV_ITEMS = [
   { to: '/', label: 'Nhận diện ảnh', Icon: ImageIcon },
   { to: '/camera', label: 'Camera', Icon: CameraIcon },
+  { to: '/history', label: 'Lịch sử', Icon: HistoryIcon },
   { to: '/about', label: 'Giới thiệu', Icon: InfoIcon },
 ]
 

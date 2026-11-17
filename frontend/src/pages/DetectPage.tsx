@@ -3,6 +3,7 @@ import { ImageUpload } from '../components/ImageUpload'
 import { ResultsTable } from '../components/ResultsTable'
 import { WarningBanner } from '../components/WarningBanner'
 import { useHealth } from '../health/context'
+import { useRecordHistory } from '../history/useHistory'
 import { usePrediction } from '../hooks/usePrediction'
 
 const SERVER_HINT = {
@@ -18,6 +19,7 @@ export default function DetectPage() {
   const hint = SERVER_HINT[status]
   const loading = state.status === 'loading'
   const canPredict = !!file && status === 'online' && !loading
+  useRecordHistory(file, state.status === 'success' ? state.result : null) // T10: lưu lịch sử
 
   return (
     <section>
