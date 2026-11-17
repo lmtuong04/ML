@@ -247,6 +247,28 @@ tr:last-child td { border-bottom: 0; }
 .camera-controls button:disabled { opacity: .55; cursor: not-allowed; }
 
 /* ===== Footer ===== */
+/* ===== Lịch sử nhận diện (T10) ===== */
+.history-list-card { flex: 1 1 340px; display: flex; flex-direction: column; gap: 12px; }
+.history-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.history-head h2 { margin: 0; }
+.history-confirm { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--err-line); background: var(--err-bg); color: var(--err-fg); font-size: 13px; font-weight: 500; }
+.history-confirm span { flex: 1 1 160px; }
+.btn-danger { min-height: 40px; padding: 0 16px; border: 0; border-radius: 8px; background: var(--err-dot); color: #fff; font-size: 13px; font-weight: 600; cursor: pointer; }
+.history-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; max-height: 640px; overflow-y: auto; }
+.history-list li { display: flex; align-items: stretch; gap: 4px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.history-list li.selected { border-color: var(--accent); background: var(--accent-soft); }
+.history-item { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; padding: 10px; border: 0; border-radius: 10px; background: transparent; color: inherit; text-align: left; cursor: pointer; font-size: 14px; }
+.history-item:hover { background: var(--hover); }
+.history-thumb { width: 72px; height: 54px; flex: none; border-radius: 6px; object-fit: cover; background: var(--surface-2); border: 1px solid var(--line); }
+.history-thumb-empty { display: flex; align-items: center; justify-content: center; font-size: 10px; color: var(--muted); }
+.history-meta { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.history-name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.history-summary { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); }
+.history-delete { align-self: center; margin-right: 6px; }
+.history-detail-name { color: var(--ink); overflow-wrap: anywhere; }
+.history-load-error { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.history-load-error .upload-error { margin: 0; align-self: stretch; }
+
 .site-footer { border-top: 1px solid var(--line); background: var(--surface); }
 .footer-in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding-top: 14px; padding-bottom: 14px; font-size: 12px; color: var(--muted); }
 

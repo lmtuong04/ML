@@ -59,7 +59,7 @@ describe('T6: gọi nhận diện và trạng thái', () => {
     expect(mock).toHaveBeenCalledTimes(1)
     const [url, options] = mock.mock.calls[0]
     if (!options) throw new Error('Thiếu cấu hình request')
-    expect(url).toBe('/api/predict')
+    expect(url).toBe('/api/predict?augment=true')
     expect(options?.method).toBe('POST')
     expect((options.body as FormData).get('file')).toBe(file)
     expect(options?.headers).toBeUndefined()
