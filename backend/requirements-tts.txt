@@ -1,0 +1,2 @@
+# Optional server-side Vietnamese speech. Core API works without this package.
+piper-tts

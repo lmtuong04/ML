@@ -1,0 +1,11 @@
+# Tested direct runtime dependencies: Windows x64 / Python 3.13.7 / CPU.
+# Transitive versions are constrained by constraints-windows-py313.txt.
+fastapi==0.162.0
+uvicorn==0.54.0
+python-multipart==0.0.32
+torch==2.14.1
+torchvision==0.29.1
+ultralytics==8.4.188
+opencv-python==5.0.0.93
+numpy==2.5.4
+pillow==13.0.0
